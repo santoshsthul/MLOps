@@ -1,4 +1,4 @@
-name: Java Compile
+name: Java CI
 
 on:
   workflow_dispatch:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  compile:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -22,5 +22,5 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
-      - name: Compile with Maven
-        run: mvn -B -ntp compile
+      - name: Verify with Maven
+        run: mvn -B -ntp verify
